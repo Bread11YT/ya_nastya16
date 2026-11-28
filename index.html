@@ -218,20 +218,21 @@ dialog.sess::backdrop{background:#161313}
 })();
 </script>
 <script>
-// Съёмки: фото лежат в папке съёмки и называются 1.jpg, 2.jpg, 3.jpg...
+// Съёмки: либо photos.json в папке съёмки (любые имена файлов), либо нумерация 1.jpg, 2.jpg...
 (function(){
-  var EXT=['jpg','jpeg','png','webp'];
+  var EXT=['jpg','jpeg','png','webp','JPG','JPEG','PNG','WEBP'];
   function probe(src){return new Promise(function(r){var i=new Image();i.onload=function(){r(src)};i.onerror=function(){r(null)};i.src=src})}
   async function find(f,n){for(var e of EXT){var s=f+'/'+n+'.'+e;if(await probe(s))return s}return null}
-  async function all(f){var l=[];for(var n=1;n<=300;n++){var s=await find(f,n);if(!s)break;l.push(s)}return l}
+  async function numbered(f){var l=[];for(var n=1;n<=300;n++){var s=await find(f,n);if(!s)break;l.push(s)}return l}
+  async function manifest(f){try{var r=await fetch(f+'/photos.json',{cache:'no-cache'});if(!r.ok)return null;var j=await r.json();return j.map(function(n){return f+'/'+encodeURIComponent(n)})}catch(e){return null}}
   var dlg=document.getElementById('sess'),body=document.getElementById('sessBody'),title=document.getElementById('sessTitle');
   document.querySelectorAll('.card[data-folder]').forEach(function(c){
-    var cov=c.querySelector('.cover');
-    find(c.dataset.folder,1).then(function(s){if(s)cov.style.backgroundImage='url("'+s+'")';else c.classList.add('empty')});
+    var f=c.dataset.folder,cov=c.querySelector('.cover');
+    manifest(f).then(function(m){return m&&m.length?m[0]:find(f,1)}).then(function(s){if(s)cov.style.backgroundImage='url("'+s+'")';else c.classList.add('empty')});
     c.addEventListener('click',async function(){
-      var list=await all(c.dataset.folder);
+      var list=(await manifest(f))||await numbered(f);
       title.textContent=c.dataset.title;body.innerHTML='';
-      if(!list.length){body.innerHTML='<p style="padding:20px 0;color:#bdb7b7">В папке «'+c.dataset.folder+'» пока нет фото. Добавьте 1.jpg, 2.jpg…</p>'}
+      if(!list.length){body.innerHTML='<p style="padding:20px 0;color:#bdb7b7">В папке «'+f+'» пока нет фото.</p>'}
       list.forEach(function(s,i){var im=new Image();im.src=s;im.alt=c.dataset.title+', фото '+(i+1);im.loading='lazy';body.appendChild(im)});
       dlg.showModal();dlg.scrollTop=0;
     });

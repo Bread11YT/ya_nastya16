@@ -74,6 +74,23 @@ section{padding:clamp(56px,9vw,120px) var(--pad)}
 .contacts a{text-decoration:none;border-bottom:1px solid rgba(255,255,255,.5)}
 .contacts .town{margin:12px auto 0;max-width:40ch;color:#e6dcdc}
 
+
+.track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px;scrollbar-width:thin;scrollbar-color:#6b6666 transparent;margin-right:calc(var(--pad)*-1);padding-right:var(--pad)}
+.card{flex:0 0 min(68vw,300px);scroll-snap-align:start;background:none;border:0;padding:0;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.card .cover{display:block;aspect-ratio:3/4;background:#3a3535 center/cover no-repeat;border-radius:2px;transition:transform .25s}
+.card:hover .cover{transform:scale(.985)}
+.card .cap{display:block;margin-top:10px;font-weight:600}
+.card .sub{display:block;color:#9d9696;font-size:14px}
+.card.soon{cursor:default}.card.soon .cover{display:grid;place-items:center;color:#8d8686;font-size:13px}
+.card.soon .cover::after{content:"Скоро"}
+.card.empty .cover::after{content:"Добавьте 1.jpg в папку";display:grid;place-items:center;height:100%;color:#8d8686;font-size:13px;text-align:center;padding:12px}
+dialog.sess{border:0;padding:0;width:100%;height:100%;max-width:none;max-height:none;background:#161313;color:#fff}
+dialog.sess::backdrop{background:#161313}
+.sess-bar{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:16px var(--pad);background:rgba(22,19,19,.92);backdrop-filter:blur(8px)}
+.sess-bar h3{font-size:clamp(20px,3vw,32px)}
+.sess-bar button{background:#fff;color:var(--ink);border:0;border-radius:99px;padding:10px 20px;font:600 15px Onest,sans-serif;cursor:pointer}
+.sess-body{columns:3 280px;column-gap:12px;padding:12px var(--pad) 60px}
+.sess-body img{width:100%;display:block;margin:0 0 12px;border-radius:2px;break-inside:avoid;background:#2a2626}
 @media(max-width:760px){
  .about,.two,.prices>.lead,.shoot-head{grid-template-columns:1fr}
  .hero{height:120vh}
@@ -149,7 +166,11 @@ section{padding:clamp(56px,9vw,120px) var(--pad)}
       </div>
       <div class="price">2500 ₽<small>/ 1 час</small></div>
     </div>
-    <div class="gallery"><div class="ph">Фото 1</div><div class="ph">Фото 2</div><div class="ph">Фото 3</div></div>
+    <div class="track">
+      <button class="card" data-folder="underground" data-title="Андеграунд"><span class="cover"></span><span class="cap">Андеграунд</span><span class="sub">Смотреть съёмку</span></button>
+      <div class="card soon"><span class="cover"></span></div>
+      <div class="card soon"><span class="cover"></span></div>
+    </div>
   </article>
 
   <article class="shoot">
@@ -160,7 +181,11 @@ section{padding:clamp(56px,9vw,120px) var(--pad)}
       </div>
       <div class="price">2000 ₽<small>/ 1 час</small></div>
     </div>
-    <div class="gallery"><div class="ph">Фото 1</div><div class="ph">Фото 2</div><div class="ph">Фото 3</div></div>
+    <div class="track">
+      <div class="card soon"><span class="cover"></span></div>
+      <div class="card soon"><span class="cover"></span></div>
+      <div class="card soon"><span class="cover"></span></div>
+    </div>
   </article>
   <a class="btn" href="#contacts">Обсудить съёмку</a>
 </section>
@@ -174,6 +199,10 @@ section{padding:clamp(56px,9vw,120px) var(--pad)}
   <p class="town">Работаю по всему городу Чебоксары. Также сотрудничаю со студиями — список пришлю при бронировании.</p>
 </footer>
 
+<dialog class="sess" id="sess" aria-labelledby="sessTitle">
+  <div class="sess-bar"><h3 id="sessTitle"></h3><button type="button" id="sessClose">Закрыть</button></div>
+  <div class="sess-body" id="sessBody"></div>
+</dialog>
 <script>
 // Плавный переход: фото чуть уходит в масштаб, текст гаснет, экран растворяется в белом
 (function(){
@@ -186,6 +215,29 @@ section{padding:clamp(56px,9vw,120px) var(--pad)}
     r.setProperty('--ui',Math.max(1-p*1.8,0).toFixed(3));
   }
   addEventListener('scroll',function(){requestAnimationFrame(u)},{passive:true});u();
+})();
+</script>
+<script>
+// Съёмки: фото лежат в папке съёмки и называются 1.jpg, 2.jpg, 3.jpg...
+(function(){
+  var EXT=['jpg','jpeg','png','webp'];
+  function probe(src){return new Promise(function(r){var i=new Image();i.onload=function(){r(src)};i.onerror=function(){r(null)};i.src=src})}
+  async function find(f,n){for(var e of EXT){var s=f+'/'+n+'.'+e;if(await probe(s))return s}return null}
+  async function all(f){var l=[];for(var n=1;n<=300;n++){var s=await find(f,n);if(!s)break;l.push(s)}return l}
+  var dlg=document.getElementById('sess'),body=document.getElementById('sessBody'),title=document.getElementById('sessTitle');
+  document.querySelectorAll('.card[data-folder]').forEach(function(c){
+    var cov=c.querySelector('.cover');
+    find(c.dataset.folder,1).then(function(s){if(s)cov.style.backgroundImage='url("'+s+'")';else c.classList.add('empty')});
+    c.addEventListener('click',async function(){
+      var list=await all(c.dataset.folder);
+      title.textContent=c.dataset.title;body.innerHTML='';
+      if(!list.length){body.innerHTML='<p style="padding:20px 0;color:#bdb7b7">В папке «'+c.dataset.folder+'» пока нет фото. Добавьте 1.jpg, 2.jpg…</p>'}
+      list.forEach(function(s,i){var im=new Image();im.src=s;im.alt=c.dataset.title+', фото '+(i+1);im.loading='lazy';body.appendChild(im)});
+      dlg.showModal();dlg.scrollTop=0;
+    });
+  });
+  document.getElementById('sessClose').onclick=function(){dlg.close()};
+  dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()});
 })();
 </script>
 </body>

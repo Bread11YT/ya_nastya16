@@ -170,8 +170,6 @@ dialog.sess::backdrop{background:#161313}
     </div>
     <div class="track">
       <button class="card" data-folder="underground" data-title="Андеграунд"><span class="cover"></span><span class="cap">Андеграунд</span><span class="sub">Смотреть съёмку</span></button>
-    </div>
-    <div class="track">
       <button class="card" data-folder="golden-hour" data-title="Золотой час"><span class="cover"></span><span class="cap">Золотой час</span><span class="sub">Смотреть съёмку</span></button>
     </div>
   </article>
@@ -242,13 +240,6 @@ dialog.sess::backdrop{background:#161313}
     if(!list.length){c.classList.add('empty');return}
     cov.dataset.src=list[0];io.observe(cov);
     c.addEventListener('click',function(){open(c,list,0)});
-    var last=c;
-    list.slice(1).forEach(function(src,i){
-      var b=document.createElement('button');b.className='card photo';b.setAttribute('aria-label',c.dataset.title+', фото '+(i+2));
-      b.innerHTML='<span class="cover"></span>';var cv=b.firstChild;cv.dataset.src=src;io.observe(cv);
-      b.addEventListener('click',function(){open(c,list,i+1)});
-      last.after(b);last=b;
-    });
   });
   document.getElementById('sessClose').onclick=function(){dlg.close()};
   dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()});

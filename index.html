@@ -75,12 +75,14 @@ section{padding:clamp(56px,9vw,120px) var(--pad)}
 .contacts .town{margin:12px auto 0;max-width:40ch;color:#e6dcdc}
 
 
-.track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px;scrollbar-width:thin;scrollbar-color:#6b6666 transparent;margin-right:calc(var(--pad)*-1);padding-right:var(--pad)}
+.track{display:flex;align-items:flex-start;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px;scrollbar-width:thin;scrollbar-color:#6b6666 transparent;margin-right:calc(var(--pad)*-1);padding-right:var(--pad)}
 .card{flex:0 0 min(68vw,300px);scroll-snap-align:start;background:none;border:0;padding:0;color:inherit;font:inherit;text-align:left;cursor:pointer}
 .card .cover{display:block;aspect-ratio:3/4;background:#3a3535 center/cover no-repeat;border-radius:2px;transition:transform .25s}
 .card:hover .cover{transform:scale(.985)}
 .card .cap{display:block;margin-top:10px;font-weight:600}
 .card .sub{display:block;color:#9d9696;font-size:14px}
+.card.more .cover{position:relative}.card.more .cover::after{content:attr(data-more);position:absolute;inset:0;display:grid;place-items:center;background:rgba(22,19,19,.6);color:#fff;font-weight:600;font-size:18px;border-radius:2px}
+.track+.track{margin-top:28px}
 .card.soon{cursor:default}.card.soon .cover{display:grid;place-items:center;color:#8d8686;font-size:13px}
 .card.soon .cover::after{content:"Скоро"}
 .card.empty .cover::after{content:"Добавьте 1.jpg в папку";display:grid;place-items:center;height:100%;color:#8d8686;font-size:13px;text-align:center;padding:12px}
@@ -168,6 +170,8 @@ dialog.sess::backdrop{background:#161313}
     </div>
     <div class="track">
       <button class="card" data-folder="underground" data-title="Андеграунд"><span class="cover"></span><span class="cap">Андеграунд</span><span class="sub">Смотреть съёмку</span></button>
+    </div>
+    <div class="track">
       <button class="card" data-folder="golden-hour" data-title="Золотой час"><span class="cover"></span><span class="cap">Золотой час</span><span class="sub">Смотреть съёмку</span></button>
     </div>
   </article>

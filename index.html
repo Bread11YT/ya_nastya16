@@ -168,8 +168,6 @@ dialog.sess::backdrop{background:#161313}
     </div>
     <div class="track">
       <button class="card" data-folder="underground" data-title="Андеграунд"><span class="cover"></span><span class="cap">Андеграунд</span><span class="sub">Смотреть съёмку</span></button>
-      <div class="card soon"><span class="cover"></span></div>
-      <div class="card soon"><span class="cover"></span></div>
     </div>
   </article>
 
@@ -226,15 +224,25 @@ dialog.sess::backdrop{background:#161313}
   async function numbered(f){var l=[],miss=0;for(var n=1;n<=100&&miss<4;n++){var s=await find(f,n);if(s){l.push(s);miss=0}else miss++}return l}
   async function manifest(f){try{var r=await fetch(f+'/photos.json',{cache:'no-cache'});if(!r.ok)return null;var j=await r.json();return j.map(function(n){return f+'/'+encodeURIComponent(n)})}catch(e){return null}}
   var dlg=document.getElementById('sess'),body=document.getElementById('sessBody'),title=document.getElementById('sessTitle');
-  document.querySelectorAll('.card[data-folder]').forEach(function(c){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.style.backgroundImage='url("'+e.target.dataset.src+'")';io.unobserve(e.target)}})},{rootMargin:'400px'});
+  function open(c,list,at){
+    title.textContent=c.dataset.title;body.innerHTML='';
+    list.forEach(function(s,i){var im=new Image();im.src=s;im.alt=c.dataset.title+', фото '+(i+1);im.loading='lazy';body.appendChild(im)});
+    dlg.showModal();dlg.scrollTop=0;
+    if(at){var t=body.children[at];if(t)setTimeout(function(){t.scrollIntoView()},50)}
+  }
+  document.querySelectorAll('.card[data-folder]').forEach(async function(c){
     var f=c.dataset.folder,cov=c.querySelector('.cover');
-    manifest(f).then(function(m){return m&&m.length?m[0]:find(f,1)}).then(function(s){if(s)cov.style.backgroundImage='url("'+s+'")';else c.classList.add('empty')});
-    c.addEventListener('click',async function(){
-      var list=(await manifest(f))||await numbered(f);
-      title.textContent=c.dataset.title;body.innerHTML='';
-      if(!list.length){body.innerHTML='<p style="padding:20px 0;color:#bdb7b7">В папке «'+f+'» пока нет фото.</p>'}
-      list.forEach(function(s,i){var im=new Image();im.src=s;im.alt=c.dataset.title+', фото '+(i+1);im.loading='lazy';body.appendChild(im)});
-      dlg.showModal();dlg.scrollTop=0;
+    var list=(await manifest(f))||await numbered(f);
+    if(!list.length){c.classList.add('empty');return}
+    cov.dataset.src=list[0];io.observe(cov);
+    c.addEventListener('click',function(){open(c,list,0)});
+    var last=c;
+    list.slice(1).forEach(function(src,i){
+      var b=document.createElement('button');b.className='card photo';b.setAttribute('aria-label',c.dataset.title+', фото '+(i+2));
+      b.innerHTML='<span class="cover"></span>';var cv=b.firstChild;cv.dataset.src=src;io.observe(cv);
+      b.addEventListener('click',function(){open(c,list,i+1)});
+      last.after(b);last=b;
     });
   });
   document.getElementById('sessClose').onclick=function(){dlg.close()};

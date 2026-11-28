@@ -2,7 +2,7 @@
 # Создаёт photos.json в каждой папке съёмок (список фото по алфавиту).
 import json, os, re
 EXT = ('.jpg', '.jpeg', '.png', '.webp')
-for folder in ['underground', 'golden-hour']:
+for folder in ['underground', 'golden-hour', 'mas-wrestling']:
     if not os.path.isdir(folder):
         continue
     nat = lambda x: [int(t) if t.isdigit() else t.lower() for t in re.split(r'(\d+)', x)]

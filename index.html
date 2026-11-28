@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Анастасия — фотограф в Чебоксарах</title>
+<meta name="description" content="Индивидуальная и репортажная съёмка в Чебоксарах. Фотографирую тех, кто не любит фотографироваться.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--ink:#1d1a1a;--muted:#6b6666;--wine:#7a1630;--grey:#e9e8e8;--pad:clamp(20px,6vw,96px)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:Onest,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--wine);outline-offset:3px}
+h1,h2,h3{line-height:1.1;letter-spacing:-.02em}
+
+/* HERO: фото закреплено, текст уезжает, низ растворяется в белом */
+.hero{position:relative;height:130vh;color:#fff}
+.hero-pic{position:sticky;top:0;height:100vh;overflow:hidden}
+.hero-pic img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;transform:scale(var(--s,1.04));will-change:transform}
+.hero-pic::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(0,0,0,.45),rgba(0,0,0,.05) 35%,rgba(0,0,0,.45) 80%)}
+.hero-pic::after{content:"";position:absolute;inset:0;z-index:2;background:var(--bg);opacity:var(--fade,0)}
+.hero-ui{position:absolute;inset:0 0 auto;z-index:3;height:100vh;display:flex;flex-direction:column;justify-content:space-between;padding:28px var(--pad) 8vh}
+.hero-top{display:flex;justify-content:flex-end;text-align:right;font-size:14px;font-weight:300;max-width:100%}
+.hero-top a{font-weight:600;text-decoration:none;border-bottom:1px solid currentColor}
+.hero-text{max-width:900px}
+.hero-text p{font-weight:300;max-width:34ch;margin-bottom:18px;font-size:clamp(15px,1.6vw,18px)}
+.hero-text h1{font-size:clamp(34px,6.2vw,84px);font-weight:700}
+.hero-ui{opacity:var(--ui,1)}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:45vh;background:linear-gradient(180deg,transparent,var(--bg));z-index:4;pointer-events:none}
+
+section{padding:clamp(56px,9vw,120px) var(--pad)}
+.about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,6vw,96px);align-items:center;padding-top:0}
+.about img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 25%;border-radius:2px}
+.kicker{font-size:14px;color:var(--muted);margin-bottom:14px}
+.about h2{font-size:clamp(26px,3.4vw,44px);font-weight:600;margin-bottom:28px}
+.about p{margin-bottom:14px;max-width:46ch}
+.about ul{list-style:none;padding:0;margin-top:6px}
+.about li{padding:12px 0;border-top:1px solid var(--grey);font-weight:600}
+.about li:last-child{border-bottom:1px solid var(--grey)}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,6vw,96px);padding-top:0}
+.two h3{font-size:clamp(22px,2.4vw,30px);margin-bottom:16px;font-weight:600}
+.two p{margin-bottom:14px;max-width:44ch;color:#3a3535}
+.two .goal{font-weight:600;color:var(--wine)}
+
+.prices{background:var(--ink);color:#fff;border-radius:28px 28px 0 0;margin-top:0}
+.prices>.lead{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,6vw,96px);margin-bottom:clamp(40px,6vw,80px)}
+.prices h2{font-size:clamp(28px,4vw,52px);font-weight:700}
+.prices .lead p{color:#bdb7b7;max-width:44ch;margin-bottom:10px}
+.shoot{padding:36px 0 clamp(36px,5vw,64px);border-top:1px solid #3b3636}
+.shoot-head{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,6vw,96px);align-items:start;margin-bottom:28px}
+.shoot h3{font-size:clamp(22px,2.6vw,34px);font-weight:600;margin-bottom:10px}
+.shoot-head p{color:#bdb7b7;max-width:46ch}
+.price{font-size:clamp(28px,3.4vw,44px);font-weight:700;white-space:nowrap}
+.price small{font-size:.45em;font-weight:300;color:#bdb7b7;margin-left:.3em}
+.specs{list-style:none;padding:0;margin:18px 0 0;max-width:46ch}
+.specs li{padding:10px 0;border-top:1px solid #3b3636;color:#e6dcdc;font-size:15px}
+.specs li:last-child{border-bottom:1px solid #3b3636}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.ph{aspect-ratio:3/4;background:#3a3535;border-radius:2px;display:grid;place-items:center;color:#8d8686;font-size:13px}
+.note{margin-top:8px;color:#9d9696;font-size:14px}
+.btn{display:inline-block;margin-top:28px;background:#fff;color:var(--ink);padding:14px 26px;border-radius:99px;font-weight:600;text-decoration:none;transition:background .2s,color .2s}
+.btn:hover{background:var(--wine);color:#fff}
+
+.contacts{position:relative;color:#fff;text-align:center;min-height:80vh;display:grid;place-content:center;gap:14px;overflow:hidden;isolation:isolate}
+.contacts::before{content:"";position:absolute;inset:0;z-index:-2;background:url(img/flatlay.jpg) center/cover}
+.contacts::after{content:"";position:absolute;inset:0;z-index:-1;background:rgba(20,8,12,.62)}
+.contacts h2{font-size:clamp(34px,6vw,76px);font-weight:700;margin-bottom:10px}
+.contacts p{font-weight:300;font-size:clamp(15px,1.8vw,19px)}
+.contacts a{text-decoration:none;border-bottom:1px solid rgba(255,255,255,.5)}
+.contacts .town{margin:12px auto 0;max-width:40ch;color:#e6dcdc}
+
+@media(max-width:760px){
+ .about,.two,.prices>.lead,.shoot-head{grid-template-columns:1fr}
+ .hero{height:120vh}
+ .gallery{grid-template-columns:repeat(2,1fr)}
+ .gallery .ph:nth-child(3){display:none}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero-pic img{transform:none!important}}
+</style>
+</head>
+<body>
+
+<header class="hero" id="top">
+  <div class="hero-pic"><img src="img/hero.jpg" alt="Фотограф Анастасия с камерой"></div>
+  <div class="hero-ui">
+    <div class="hero-top"><span>Обсудить и назначить съёмку по номеру:<br><a href="tel:+88005553535">+88005553535</a></span></div>
+    <div class="hero-text">
+      <p>Занимаюсь съёмкой в городе Чебоксары: от индивидуальных портретов до мероприятий</p>
+      <h1>Фотографирую тех, кто не любит фотографироваться</h1>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="about" id="about">
+  <img src="img/about.jpg" alt="Анастасия с камерой в студии" loading="lazy">
+  <div>
+    <p class="kicker">Обо мне</p>
+    <h2>Меня зовут Анастасия, я фотограф с 4-х летним стажем.</h2>
+    <p>Но важнее цифр то, что я отказалась от трёх вещей в своей работе:</p>
+    <ul>
+      <li>От фразы «Скажите чиз»</li>
+      <li>От постановочных «командных» поз</li>
+      <li>От ощущения «экзамена» на съёмке, когда вы боитесь сделать лишнее движение</li>
+    </ul>
+  </div>
+</section>
+
+<section class="two">
+  <div>
+    <h3>Что вместо этого?</h3>
+    <p>Я создаю среду, где камера почти забывается. Со мной не нужно ничего изображать. Я не прошу вас «сыграть счастье» — я ловлю моменты, когда вы забыли про объектив.</p>
+    <p>Стесняетесь? Мы начнём с разговора, я отвлеку вас, чтобы снять напряжение.</p>
+  </div>
+  <div>
+    <h3>Моя цель</h3>
+    <p>Не знаете, куда деть руки? Я дам вам что-то в руки или придумаю занятие.</p>
+    <p>Не сделать вас «моделью». А сделать так, чтобы на готовых фото вы сказали:</p>
+    <p class="goal">«Ого, так я реально так выгляжу?»</p>
+  </div>
+</section>
+
+<section class="prices" id="prices">
+  <div class="lead">
+    <h2>Виды съёмок, которыми я занимаюсь</h2>
+    <div>
+      <p>Каждая съёмка — индивидуальный подход, консультация по стилю и образам, а также авторская обработка.</p>
+      <p>Стоимость указана за базовый пакет. Свяжитесь со мной для детального расчёта под вашу задачу.</p>
+    </div>
+  </div>
+
+  <article class="shoot">
+    <div class="shoot-head">
+      <div>
+        <h3>Индивидуальная съёмка</h3>
+        <p>Самый популярный формат. Для тех, кто хочет увидеть себя красивым, уверенным и живым.</p>
+        <ul class="specs">
+          <li>Время съёмки — 1 час</li>
+          <li>15 фотографий в авторской обработке</li>
+          <li>Готовность — 1 неделя</li>
+          <li>Исходники и выбор фотографий для ретуши по желанию</li>
+        </ul>
+        <p class="note">Аренда студии не входит в стоимость</p>
+      </div>
+      <div class="price">2500 ₽<small>/ 1 час</small></div>
+    </div>
+    <div class="gallery"><div class="ph">Фото 1</div><div class="ph">Фото 2</div><div class="ph">Фото 3</div></div>
+  </article>
+
+  <article class="shoot">
+    <div class="shoot-head">
+      <div>
+        <h3>Репортажная съёмка</h3>
+        <p>События и мероприятия: эмоции гостей, ключевые моменты (торт, речи, конкурсы) и атмосфера праздника.</p>
+      </div>
+      <div class="price">2000 ₽<small>/ 1 час</small></div>
+    </div>
+    <div class="gallery"><div class="ph">Фото 1</div><div class="ph">Фото 2</div><div class="ph">Фото 3</div></div>
+  </article>
+  <a class="btn" href="#contacts">Обсудить съёмку</a>
+</section>
+</main>
+
+<footer class="contacts" id="contacts">
+  <h2>Мои контакты</h2>
+  <p>Телефон / Telegram: <a href="tel:+7XXXXXXXXXX">+7 (XXX) XXX-XX-XX</a></p>
+  <p>Email: <a href="mailto:hello@example.ru">hello@example.ru</a></p>
+  <p>Instagram / VK: @ваш_nickname (директ открыт)</p>
+  <p class="town">Работаю по всему городу Чебоксары. Также сотрудничаю со студиями — список пришлю при бронировании.</p>
+</footer>
+
+<script>
+// Плавный переход: фото чуть уходит в масштаб, текст гаснет, экран растворяется в белом
+(function(){
+  var h=document.querySelector('.hero'),r=document.documentElement.style;
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  function u(){
+    var p=Math.min(Math.max(scrollY/(h.offsetHeight-innerHeight),0),1);
+    r.setProperty('--s',(1.04+p*.06).toFixed(3));
+    r.setProperty('--fade',Math.max((p-.45)/.55,0).toFixed(3));
+    r.setProperty('--ui',Math.max(1-p*1.8,0).toFixed(3));
+  }
+  addEventListener('scroll',function(){requestAnimationFrame(u)},{passive:true});u();
+})();
+</script>
+</body>
+</html>

@@ -7,7 +7,7 @@
 import json, os, re, shutil
 from PIL import Image, ImageOps
 
-FOLDERS = ['underground']      # новые съёмки добавляйте сюда
+FOLDERS = ['underground', 'golden-hour']      # новые съёмки добавляйте сюда
 MAX_SIDE = 1800                # длинная сторона, px
 QUALITY = 82
 EXT = ('.jpg', '.jpeg', '.png', '.webp')

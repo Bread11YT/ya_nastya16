@@ -11,7 +11,7 @@ from PIL import Image, ImageOps
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 print('Рабочая папка:', os.getcwd())
 
-FOLDERS = ['underground', 'golden-hour', 'birthday', 'golden-autumn', 'mas-wrestling']      # новые съёмки добавляйте сюда
+FOLDERS = ['underground', 'golden-hour', 'birthday', 'golden-autumn', 'winter-forest', 'mas-wrestling', 'diploma-ceremony']      # новые съёмки добавляйте сюда
 MAX_SIDE = 1800                # длинная сторона, px
 QUALITY = 82
 SKIP_BELOW_KB = 900            # файлы меньше этого размера (и не больше MAX_SIDE) считаются уже уменьшенными

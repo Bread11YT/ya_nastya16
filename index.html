@@ -234,12 +234,19 @@ dialog.sess::backdrop{background:#161313}
     dlg.showModal();dlg.scrollTop=0;
     if(at){var t=body.children[at];if(t)setTimeout(function(){t.scrollIntoView()},50)}
   }
-  document.querySelectorAll('.card[data-folder]').forEach(async function(c){
+  // 1) сначала только обложки (все параллельно), 2) полный список фото — только по тапу
+  document.querySelectorAll('.card[data-folder]').forEach(function(c){
     var f=c.dataset.folder,cov=c.querySelector('.cover');
-    var list=(await manifest(f))||await numbered(f);
-    if(!list.length){c.classList.add('empty');return}
-    cov.dataset.src=list[0];io.observe(cov);
-    c.addEventListener('click',function(){open(c,list,0)});
+    var m=manifest(f);
+    m.then(function(l){return l&&l.length?l[0]:find(f,1)}).then(function(src){
+      if(!src){c.classList.add('empty');return}
+      cov.style.backgroundImage='url("'+src+'")';
+    });
+    c.addEventListener('click',async function(){
+      if(!c._list)c._list=(async function(){return (await m)||await numbered(f)})();
+      var list=await c._list;
+      open(c,list,0);
+    });
   });
   document.getElementById('sessClose').onclick=function(){dlg.close()};
   dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()});

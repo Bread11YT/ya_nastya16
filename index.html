@@ -72,6 +72,10 @@ section{padding:clamp(56px,9vw,120px) var(--pad)}
 .contacts h2{font-size:clamp(34px,6vw,76px);font-weight:700;margin-bottom:10px}
 .contacts p{font-weight:300;font-size:clamp(15px,1.8vw,19px)}
 .contacts a{text-decoration:none;border-bottom:1px solid rgba(255,255,255,.5)}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:8px 0 6px}
+.contacts .links a{display:flex;flex-direction:column;gap:2px;min-width:220px;padding:16px 26px;border:1px solid rgba(255,255,255,.45);border-radius:18px;border-bottom:1px solid rgba(255,255,255,.45);font-weight:600;font-size:clamp(17px,2vw,21px);background:rgba(255,255,255,.06);transition:background .2s,color .2s}
+.contacts .links a:hover{background:#fff;color:var(--ink)}
+.links small{font-weight:300;font-size:13px;opacity:.75}
 .contacts .town{margin:12px auto 0;max-width:40ch;color:#e6dcdc}
 
 
@@ -107,7 +111,7 @@ dialog.sess::backdrop{background:#161313}
 <header class="hero" id="top">
   <div class="hero-pic"><img src="img/hero.jpg" alt="Фотограф Анастасия с камерой"></div>
   <div class="hero-ui">
-    <div class="hero-top"><span>Обсудить и назначить съёмку по номеру:<br><a href="tel:+88005553535">+88005553535</a></span></div>
+    <div class="hero-top"><span>Обсудить и назначить съёмку по номеру:<br><a href="tel:+79632391084">+7 963 239-10-84</a></span></div>
     <div class="hero-text">
       <p>Занимаюсь съёмкой в городе Чебоксары: от индивидуальных портретов до мероприятий</p>
       <h1>Фотографирую тех, кто не любит фотографироваться</h1>
@@ -171,6 +175,8 @@ dialog.sess::backdrop{background:#161313}
     <div class="track">
       <button class="card" data-folder="underground" data-title="Андеграунд"><span class="cover"></span><span class="cap">Андеграунд</span><span class="sub">Смотреть съёмку</span></button>
       <button class="card" data-folder="golden-hour" data-title="Золотой час"><span class="cover"></span><span class="cap">Золотой час</span><span class="sub">Смотреть съёмку</span></button>
+      <button class="card" data-folder="birthday" data-title="День рождения"><span class="cover"></span><span class="cap">День рождения</span><span class="sub">Смотреть съёмку</span></button>
+      <button class="card" data-folder="golden-autumn" data-title="Золотая осень"><span class="cover"></span><span class="cap">Золотая осень</span><span class="sub">Смотреть съёмку</span></button>
     </div>
   </article>
 
@@ -192,9 +198,11 @@ dialog.sess::backdrop{background:#161313}
 
 <footer class="contacts" id="contacts">
   <h2>Мои контакты</h2>
-  <p>Телефон / Telegram: <a href="tel:+7XXXXXXXXXX">+7 (XXX) XXX-XX-XX</a></p>
-  <p>Email: <a href="mailto:hello@example.ru">hello@example.ru</a></p>
-  <p>Instagram / VK: @ваш_nickname (директ открыт)</p>
+  <div class="links">
+    <a href="tel:+79632391084"><small>Телефон</small>+7 963 239-10-84</a>
+    <a href="https://t.me/ya_nastya16" target="_blank" rel="noopener"><small>Telegram</small>@ya_nastya16</a>
+    <a href="https://vk.com/id310514402" target="_blank" rel="noopener"><small>ВКонтакте</small>Настя Шильчихина</a>
+  </div>
   <p class="town">Работаю по всему городу Чебоксары. Также сотрудничаю со студиями — список пришлю при бронировании.</p>
 </footer>
 

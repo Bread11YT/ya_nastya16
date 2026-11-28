@@ -11,9 +11,10 @@ from PIL import Image, ImageOps
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 print('Рабочая папка:', os.getcwd())
 
-FOLDERS = ['underground', 'golden-hour', 'mas-wrestling']      # новые съёмки добавляйте сюда
+FOLDERS = ['underground', 'golden-hour', 'birthday', 'golden-autumn', 'mas-wrestling']      # новые съёмки добавляйте сюда
 MAX_SIDE = 1800                # длинная сторона, px
 QUALITY = 82
+SKIP_BELOW_KB = 900            # файлы меньше этого размера (и не больше MAX_SIDE) считаются уже уменьшенными
 EXT = ('.jpg', '.jpeg', '.png', '.webp')
 nat = lambda x: [int(t) if t.isdigit() else t.lower() for t in re.split(r'(\d+)', x)]
 
@@ -27,8 +28,17 @@ for folder in FOLDERS:
     for name in files:
         dst = os.path.join(folder, name)
         src = os.path.join(backup, name)
-        if not os.path.exists(src):
-            shutil.copy2(dst, src)
+        # уже уменьшенные фото не трогаем (иначе качество портилось бы при каждом запуске)
+        try:
+            with Image.open(dst) as probe:
+                small = max(probe.size) <= MAX_SIDE
+        except Exception as e:
+            print(f'ОШИБКА с файлом {dst}: {e}')
+            continue
+        if small and (os.path.exists(src) or os.path.getsize(dst) <= SKIP_BELOW_KB * 1024):
+            print(f'{dst}: уже оптимизировано, пропускаю')
+            continue
+        shutil.copy2(dst, src)   # это ещё не уменьшенный оригинал: сохраняем его в бэкап
         try:
             im = ImageOps.exif_transpose(Image.open(src)).convert('RGB')
             im.thumbnail((MAX_SIDE, MAX_SIDE), Image.LANCZOS)
